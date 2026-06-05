@@ -1,0 +1,102 @@
+.beforeandAfter {
+  /* 1. Make the main container relative so we can position the dots */
+  ::ng-deep .p-carousel-content-container {
+    position: relative;
+    padding-bottom: 60px; /* Space for the buttons and dots */
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 2. Style the dots (UL) - Shrink it so it doesn't take 100% width */
+  ::ng-deep .p-carousel-indicators {
+    position: absolute;
+    bottom: 15px;      /* Move it into the footer area */
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto !important; 
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    z-index: 10;
+  }
+
+  /* 3. Style the Dots and Ovals */
+  ::ng-deep .p-carousel-indicator button {
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50% !important;
+    background-color: var(--color-button-secondary) !important;
+    transition: all 0.3s ease !important;
+    border: none !important;
+  }
+
+  ::ng-deep .p-carousel-indicator.p-highlight button {
+    width: 30px !important;
+    border-radius: 6px !important;
+    background-color: var(--color-button-primary) !important;
+  }
+
+  /* 4. Position your Custom Buttons around the absolute dots */
+  .custom-controls-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px; /* This gap creates the space where the absolute UL sits */
+    height: 40px;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-primary);
+  }
+}
+
+.account-dropdown-panel.p-menu.p-menu-overlay,
+.account-dropdown-panel.p-menu-overlay,
+.payment-dropdown-panel.p-select-overlay {
+  border-radius: 1rem !important;
+  border: 1px solid color-mix(in srgb, var(--color-border-default) 14%, transparent) !important;
+  background: var(--color-bg-surface) !important;
+  background-color: var(--color-bg-surface) !important;
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--color-button-primary) 12%, transparent) !important;
+  overflow: hidden !important;
+}
+
+.account-dropdown-panel .p-menu-list,
+.payment-dropdown-panel .p-select-list-container {
+  padding: 0.5rem !important;
+}
+
+.account-dropdown-panel .p-menu-item-content,
+.payment-dropdown-panel .p-select-option {
+  border-radius: 0.85rem !important;
+  padding: 0.85rem 1rem !important;
+  color: var(--color-text-primary) !important;
+}
+
+.account-dropdown-panel .p-menuitem-link,
+.account-dropdown-panel .p-menu-item-link,
+.payment-dropdown-panel .p-select-option {
+  color: var(--color-text-primary) !important;
+  padding: 0.85rem 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.account-dropdown-panel .p-menu-item-link:hover,
+.account-dropdown-panel .p-menuitem-link:hover,
+.payment-dropdown-panel .p-select-option.p-highlight,
+.payment-dropdown-panel .p-select-option:hover {
+  background: color-mix(in srgb, var(--color-button-primary) 10%, transparent) !important;
+}
+
+.payment-dropdown .p-select-label {
+  color: var(--color-text-primary);
+}
+
+.payment-dropdown .p-select-trigger {
+  color: var(--color-text-secondary);
+}
